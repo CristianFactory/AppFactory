@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,12 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## App structure
+
+- Preserve the TanStack Start shell and file routing; the existing Vite/React stack already works and should not be replaced.
+- Keep branding and visibility in src/config/app.ts and text in src/locales; reusable screens must not embed brand-specific settings.
+- Keep portable storage transformations and the native monetization port in src/features, separate from React presentation, to support later native adaptation.
+- AppProvider owns browser-only storage and theme synchronization; defer browser access to effects and handlers to preserve SSR.
